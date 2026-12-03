@@ -14,13 +14,13 @@
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyC38LtZ7bVQA5g7pC0fTikKLcZnwbz4S2M",
-  authDomain: "financily-17141.firebaseapp.com",
-  projectId: "financily-17141",
-  storageBucket: "financily-17141.firebasestorage.app",
-  messagingSenderId: "599492015378",
-  appId: "1:599492015378:web:c82a146b68ef216bf5afcb",
-  measurementId: "G-JTZBRLN6PQ"
+  apiKey: "AIzaSyALFiCtFfxsMiAsurm-7843OKQdyhQa46s",
+  authDomain: "tech-financily.firebaseapp.com",
+  projectId: "tech-financily",
+  storageBucket: "tech-financily.firebasestorage.app",
+  messagingSenderId: "241691123732",
+  appId: "1:241691123732:web:16ef0b42718f00ee2b0701",
+  measurementId: "G-XMJGC55VS8"
 };
 
 firebase.initializeApp(firebaseConfig);
