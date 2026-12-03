@@ -18,19 +18,8 @@ function ocrUidAllowed(uid){
   if(h.n>=max)return false;
   h.n++;return true;
 }
-let firebaseAdmin=null;
-function verifyFirebaseToken(token){
-  return new Promise((resolve,reject)=>{
-    if(!process.env.FIREBASE_SERVICE_ACCOUNT)return resolve(null);
-    try{
-      if(!firebaseAdmin){
-        firebaseAdmin=require('firebase-admin');
-        firebaseAdmin.initializeApp({credential:firebaseAdmin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT))});
-      }
-      firebaseAdmin.auth().verifyIdToken(token).then(resolve).catch(reject);
-    }catch(e){reject(e)}
-  });
-}
+/* Shared Firebase Admin helper (also used by /api/auth/google). */
+const { verifyIdToken: verifyFirebaseToken } = require('./services/firebase');
 app.post('/api/ocr',ocrLimiter,ocrJSON,async(req,res)=>{
   try{
     if(req.headers.origin&&origins.length&&!origins.includes(req.headers.origin))return res.status(403).json({ok:false,error:'Origin not allowed'});
@@ -163,6 +152,9 @@ app.post('/api/auth/verify-otp',otpVerifyLimit,async(req,res)=>{
     await d.deleteOne();res.json({ok:true});
   }catch(e){console.error(e);res.status(500).json({ok:false})}
 });
+
+/* Google sign-in: verifies the Firebase ID token and stores the user in Mongo. */
+app.use('/api/auth',require('./routes/auth'));
 
 /* Admin */
 const auth=(req,res,next)=>{try{jwt.verify((req.headers.authorization||'').slice(7),process.env.JWT_SECRET);next()}catch{res.status(401).json({ok:false,error:'Unauthorized'})}};

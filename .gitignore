@@ -9,3 +9,6 @@ frontend/dist/
 
 # chat attachments (not project source)
 .cloud-attachments/
+
+# Render env file holding generated secrets
+backend/.env.render

@@ -12,7 +12,16 @@ services:
       - {key: MONGODB_URI, sync: false}
       - {key: CLIENT_ORIGIN, sync: false}
       - {key: JWT_SECRET, generateValue: true}
+      - {key: OTP_SECRET, generateValue: true}
       - {key: ADMIN_USER, sync: false}
       - {key: ADMIN_PASS, sync: false}
-      - {key: FREEOCR_API_KEY, sync: false}
+      - {key: BREVO_API_KEY, sync: false}
+      - {key: MAIL_FROM_EMAIL, sync: false}
+      - {key: MAIL_FROM_NAME, value: Financily}
+      - {key: NOTIFY_EMAIL, sync: false}
+      - {key: FAST2SMS_KEY, sync: false}
       - {key: FIREBASE_SERVICE_ACCOUNT, sync: false}
+      - {key: FIREBASE_PROJECT_ID, value: tech-financily}
+      - {key: FIREBASE_API_KEY, value: AIzaSyALFiCtFfxsMiAsurm-7843OKQdyhQa46s}
+      - {key: FIREBASE_AUTH_DOMAIN, value: tech-financily.firebaseapp.com}
+      - {key: FREEOCR_API_KEY, sync: false}

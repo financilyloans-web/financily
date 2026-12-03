@@ -129,6 +129,7 @@ h1{margin:0 0 6px; font-size:28px; font-weight:900; letter-spacing:-.02em; color
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script type="module">
 import { auth } from './src/firebase.js';
+import './config.js';   // sets window.FIN_API_URL for the backend
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from 'firebase/auth';
 
 const $ = s => document.querySelector(s);
@@ -192,7 +193,23 @@ googleBtn.addEventListener('click', () => {
   googleBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in…';
   const provider = new GoogleAuthProvider();
   signInWithPopup(auth, provider)
-    .then(() => { showSuccess(); })
+    .then(async cred => {
+      // Hand the Firebase ID token to our API so the user is stored in the
+      // database and we get a session back. Login still succeeds if the API is
+      // unreachable, so a backend hiccup never blocks sign-in.
+      try {
+        const idToken = await cred.user.getIdToken();
+        const r = await fetch(window.FIN_API_URL + '/api/auth/google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (j.ok && j.token) localStorage.setItem('fin-session', j.token);
+        else console.warn('Google sign-in not saved server-side:', j.error || r.status);
+      } catch (e) { console.warn('Session exchange failed:', e.message); }
+      showSuccess();
+    })
     .catch(err => {
       googleBtn.disabled = false;
       googleBtn.innerHTML = '<i class="fab fa-google"></i> Continue with Google';
