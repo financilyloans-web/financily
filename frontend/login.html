@@ -4,18 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Financily — Login</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><circle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%234f46e5%22/><text x=%2224%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2219%22 font-weight=%22800%22 fill=%22white%22>₹</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><circle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%234f46e5%22/><text x=%2224%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2219%22 font-weight=%22800%22 fill=%22%23f5821f%22>₹</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{
-  --primary:#4f46e5; --primary-600:#4338ca;
-  --secondary:#7c3aed; --sec-600:#6d28d9;
-  --accent:#06b6d4; --accent-400:#22d3ee;
+  --primary:#0e2a63; --primary-600:#0a1f4d;
+  --secondary:#173f8c; --sec-600:#12336f;
+  --accent:#f5821f; --accent-400:#ffa53d;
   --pink:#ec4899; --rose:#f43f5e; --amber:#f59e0b; --teal:#14b8a6;
-  --ink:#0f0f15; --muted:#5b5b66; --white:#ffffff;
+  --ink:#12203a; --muted:#5b5b66; --white:#ffffff;
   --card:rgba(255,255,255,.86);
   --radius:26px;
 }
@@ -24,17 +24,16 @@ html,body{height:100%}
 body{
   margin:0; font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   overflow:hidden; color:var(--ink);
-  background:#eef0ff;
+  background:#ffffff;
 }
 /* ---------- Animated colourful background ---------- */
-.stage{position:fixed; inset:0; overflow:hidden; z-index:0;
-  background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 35%,#06b6d4 70%,#14b8a6 100%);}
-.orb{position:absolute; border-radius:50%; filter:blur(60px); opacity:.55; mix-blend-mode:screen;}
+.stage{position:fixed; inset:0; overflow:hidden; z-index:0; background:#ffffff;}
+.orb{display:none;}
 .orb.o1{width:420px;height:420px; background:#f472b6; top:-80px; left:-60px;}
 .orb.o2{width:360px;height:360px; background:#fbbf24; bottom:-70px; right:-50px;}
-.orb.o3{width:300px;height:300px; background:#22d3ee; top:40%; left:60%;}
+.orb.o3{width:300px;height:300px; background:#ffa53d; top:40%; left:60%;}
 .orb.o4{width:260px;height:260px; background:#a78bfa; top:20%; left:10%;}
-.grid-lines{position:absolute; inset:0;
+.grid-lines{display:none; position:absolute; inset:0;
   background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
   background-size:56px 56px; mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%); -webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);}
 @keyframes floatY{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-40px) translateX(24px)}}
@@ -48,30 +47,28 @@ body{
 /* ---------- Login card ---------- */
 .lockup{position:relative; z-index:2; height:100%; display:flex; align-items:center; justify-content:center; padding:24px;}
 .card{
-  width:min(440px,100%); background:var(--card); border-radius:var(--radius);
-  box-shadow:0 30px 80px -30px rgba(15,15,40,.55);
+  width:min(440px,100%); background:#ffffff; border-radius:var(--radius);
+  box-shadow:0 30px 70px -34px rgba(14,42,99,.45);
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,.7);
+  border:1px solid rgba(14,42,99,.12);
   padding:42px 40px 40px; text-align:center; position:relative; overflow:hidden;
 }
-.card::before{content:""; position:absolute; top:-60%; left:50%; transform:translateX(-50%); width:260%; height:220%;
-  background:conic-gradient(from 0deg, var(--primary), var(--secondary), var(--pink), var(--amber), var(--accent), var(--primary));
+.card::before{display:none; content:""; position:absolute; top:-60%; left:50%; transform:translateX(-50%); width:260%; height:220%;
+  background:conic-gradient(from 0deg, var(--primary), var(--secondary), var(--accent), var(--primary));
   opacity:.18; filter:blur(30px); animation:spinHue 12s linear infinite;}
 @keyframes spinHue{to{transform:translateX(-50%) rotate(360deg)}}
 .card>*{position:relative; z-index:1;}
-.logo{
-  width:78px; height:78px; margin:0 auto 18px; border-radius:24px; display:flex; align-items:center; justify-content:center;
-  font-size:40px; font-weight:900; color:#fff; background:linear-gradient(135deg,var(--primary),var(--secondary));
-  box-shadow:0 14px 34px -10px rgba(79,70,229,.7); animation:logoPulse 3s ease-in-out infinite;}
-@keyframes logoPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.06) rotate(-3deg)}}
-h1{margin:0 0 6px; font-size:28px; font-weight:900; letter-spacing:-.02em; color:#0a0a14;}
+.lockup-inner{width:min(440px,100%);display:flex;flex-direction:column;gap:16px}
+.brand-top{display:block;width:210px;max-width:64%}
+.brand-top img{width:100%;height:auto;display:block}50%{transform:scale(1.06) rotate(-3deg)}}
+h1{margin:0 0 6px; font-size:28px; font-weight:900; letter-spacing:-.02em; color:#0b1b38;}
 .sub{margin:0 0 30px; color:var(--muted); font-size:14.5px; line-height:1.6;}
 .hint{font-size:12.5px; color:var(--muted); margin-top:18px; line-height:1.5;}
 
 /* Google button */
 .google-btn{
   width:100%; display:flex; align-items:center; justify-content:center; gap:12px;
-  padding:15px 18px; font:600 15px/1 'Inter',sans-serif; color:#1a1a2e;
+  padding:15px 18px; font:600 15px/1 'Inter',sans-serif; color:#12203a;
   background:#ffffff; border:1px solid rgba(20,20,26,.12); border-radius:16px; cursor:pointer;
   box-shadow:0 10px 30px -12px rgba(20,20,40,.35); transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
   -webkit-tap-highlight-color:transparent;}
@@ -83,12 +80,12 @@ h1{margin:0 0 6px; font-size:28px; font-weight:900; letter-spacing:-.02em; color
 
 /* ---------- Success / cute overlay ---------- */
 .success{position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  background:linear-gradient(160deg,#ffe8f2,#fff3e0 45%,#e6f7ff); padding:24px; text-align:center;}
+  background:linear-gradient(160deg,#fff,#fff7ef 65%,#fff); padding:24px; text-align:center;}
 .success .big{font-size:82px; animation:popIn .6s cubic-bezier(.2,1.8,.4,1) both, wiggle 1.6s ease-in-out .6s infinite;}
 @keyframes popIn{0%{transform:scale(0) rotate(-30deg); opacity:0}100%{transform:scale(1) rotate(0); opacity:1}}
 @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
-.success h2{margin:10px 0 6px; font-size:26px; font-weight:900; color:#11182f;}
-.success p{margin:0; color:#4b5563; font-size:15px;}
+.success h2{margin:10px 0 6px; font-size:26px; font-weight:900; color:#0b1b38;}
+.success p{margin:0; color:#5b6479; font-size:15px;}
 .confetti{position:absolute; top:-12px; font-size:20px; animation:cfFall linear infinite; opacity:0; user-select:none;}
 @keyframes cfFall{0%{transform:translateY(0) rotate(0); opacity:0}8%{opacity:1}100%{transform:translateY(430px) rotate(340deg); opacity:0}}
 .badge{display:inline-flex; align-items:center; gap:6px; margin-top:18px; padding:8px 16px; border-radius:999px;
@@ -104,10 +101,11 @@ h1{margin:0 0 6px; font-size:28px; font-weight:900; letter-spacing:-.02em; color
 </div>
 
 <div class="lockup">
-  <div class="card">
+  <div class="lockup-inner">
+    <a class="brand-top" href="index.html" aria-label="Financily — home"><img src="assets/financily-logo.png" alt="Financily — Your Financial Growth Partner"></a>
+    <div class="card">
     <!-- Login view -->
     <div id="loginView">
-      <div class="logo">₹</div>
       <h1>Welcome to Financily</h1>
       <p class="sub">Your money, in minutes — zero paperwork.<br>Sign in to see your instant offer.</p>
       <button class="google-btn" id="googleBtn">
@@ -123,6 +121,7 @@ h1{margin:0 0 6px; font-size:28px; font-weight:900; letter-spacing:-.02em; color
       <h2>Yay! You're in!</h2>
       <p>Welcome to Financily.<br>Wrapping your personal offer…</p>
       <span class="badge"><i class="fa-solid fa-circle-check"></i> Login successful</span>
+    </div>
     </div>
   </div>
 </div>
@@ -180,7 +179,7 @@ function burstConfetti(){
 window.addEventListener('load', () => {
   spawnParticles();
   const tl = gsap.timeline({defaults:{ease:'power3.out'}});
-  tl.from('#loginView .logo', {scale:0, rotation:-180, opacity:0, duration:.8, ease:'back.out(1.7)'})
+  tl.from('.brand-top', {y:-14, opacity:0, duration:.5}, '-=.4')
     .from('#loginView h1', {y:24, opacity:0, duration:.6}, '-=.4')
     .from('#loginView .sub', {y:16, opacity:0, duration:.5}, '-=.35')
     .from('.google-btn', {y:20, opacity:0, scale:.96, duration:.5}, '-=.3')

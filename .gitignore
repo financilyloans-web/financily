@@ -6,3 +6,6 @@ node_modules
 .DS_Store
 _mobile_*.png
 frontend/dist/
+
+# chat attachments (not project source)
+.cloud-attachments/

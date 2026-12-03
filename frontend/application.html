@@ -2,821 +2,619 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Financily — Loan Application</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Financily — Instant Personal Loan Application</title>
 <script type="module" src="config.js"></script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><circle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%234f46e5%22/><text x=%2224%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2219%22 font-weight=%22800%22 fill=%22white%22>₹</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><circle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%230e2a63%22/><text x=%2224%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2219%22 font-weight=%22800%22 fill=%22%23f5821f%22>₹</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --primary:#4f46e5; --primary-600:#4338ca; --p-100:#e0e7ff;
-  --secondary:#7c3aed; --s-100:#ede9fe;
-  --accent:#06b6d4; --a-100:#cffafe;
-  --bg:#f4f5fb; --surface:#ffffff;
-  --text:#0f0f15; --heading:#04040a; --muted:#5b5b66;
-  --on-dark:#ffffff; --border:rgba(20,20,26,.1);
-  --glass:rgba(255,255,255,.6);
-  --radius:20px;
-  --shadow:0 22px 50px -22px rgba(79,70,229,.3);
-  --good:#16a34a; --bad:#dc2626;
+  --primary:#0e2a63; --primary-600:#0a1f4d; --p-100:#e7ecf7;
+  --secondary:#173f8c; --s-100:#eef2fa;
+  --accent:#f5821f; --accent-400:#ffa53d; --a-100:#fff2e4;
+  --bg:#ffffff; --surface:#ffffff;
+  --text:#12203a; --heading:#0b1b38; --muted:#5b6479;
+  --on-dark:#ffffff; --border:rgba(14,42,99,.14);
+  --radius:20px; --radius-lg:24px;
+  --shadow:0 24px 60px -24px rgba(14,42,99,.22);
+  --good:#15803d; --bad:#d92d20;
 }
 *{box-sizing:border-box}
-html{overflow-x:hidden}
-body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;overflow-x:hidden}
-h1,h2,h3{color:var(--heading);line-height:1.15;margin:0}
-button{font-family:inherit}
+html{scroll-padding-top:12px;overflow-x:hidden}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2{color:var(--heading);line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}
+h1{font-size:clamp(1.5rem,4vw,1.9rem)}h2{font-size:clamp(1.35rem,3.6vw,1.6rem)}
 a{color:var(--primary);text-decoration:none}
+button{font-family:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
-/* ===== app shell (mobile-first) ===== */
-.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative}
-header.appbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:12px}
-.appbar .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.appbar h1{font-size:1.02rem;flex:1}
-.appbar .sum{font-size:.8rem;color:#fff;font-weight:700;background:var(--primary);border-radius:999px;padding:4px 12px;min-width:44px;text-align:center}
-#logoutLink{background:none;border:0;color:var(--muted);font-size:.85rem;cursor:pointer;font-weight:600}
+/* ===== shell ===== */
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:20px;display:grid;grid-template-columns:320px 1fr;gap:20px;min-height:100vh;align-items:start}
+aside{
+  background:var(--surface);
+  color:var(--text);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;
+  display:flex;flex-direction:column;gap:22px;position:sticky;top:20px;align-self:start;
+  box-shadow:0 18px 44px -30px rgba(14,42,99,.45);
+}
+.brand{display:block;margin:-2px 0 2px}
+.brand img{display:block;width:100%;max-width:250px;height:auto}
+@media(max-width:860px){.brand img{max-width:210px}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:13px;position:relative;z-index:1}
+.steps li{display:flex;align-items:center;gap:11px;opacity:.6;transition:opacity .35s;font-weight:500;font-size:.94rem}
+.steps li b{width:27px;height:27px;flex:none;border-radius:50%;border:2px solid rgba(14,42,99,.25);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--primary);transition:all .35s}
+.steps li.on{opacity:1;font-weight:700;color:var(--primary)}
+.steps li.on b{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.1)}
+.steps li.done{opacity:.92}
+.steps li.done b{background:var(--primary);border-color:var(--primary);color:#fff}
+.quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-weight:600;font-size:.95rem;line-height:1.45;min-height:88px;color:var(--primary);transition:opacity .35s,transform .35s;position:relative;z-index:1}
+.quote.out{opacity:0;transform:translateY(8px)}
+.quote:empty{display:none}
+.side-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);position:relative;z-index:1}
+.side-foot button{background:transparent;border:1.5px solid var(--border);color:var(--primary);font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer;transition:border-color .25s,color .25s}
+.side-foot button:hover{border-color:var(--accent);color:var(--accent)}
 
-/* progress tracker */
-.track{padding:14px 18px 4px;display:flex;gap:6px}
-.track .seg{flex:1;height:5px;border-radius:999px;background:var(--p-100);overflow:hidden}
-.track .seg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px;transition:width .5s ease}
-.steps{margin:0;padding:0 18px 10px;display:flex;gap:14px;font-size:.78rem;color:var(--muted);overflow-x:auto}
-.steps .st{flex:none;display:flex;align-items:center;gap:6px}
-.steps .st .dot{width:8px;height:8px;border-radius:50%;background:var(--p-100)}
-.steps .st.active{color:var(--primary);font-weight:700}
-.steps .st.active .dot{background:var(--primary);box-shadow:0 0 0 4px var(--p-100)}
-.steps .st.done{color:var(--good)}
-.steps .st.done .dot{background:var(--good)}
+main{background:var(--surface);border-radius:var(--radius-lg);padding:30px;border:1px solid var(--border);box-shadow:0 8px 30px -18px rgba(20,20,26,.18);position:relative;overflow:hidden;min-height:520px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+.bar{height:6px;background:var(--p-100);border-radius:999px;margin-bottom:24px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px;transition:width .55s cubic-bezier(.3,1.2,.4,1)}
+section{display:none}
+section.show{display:block;animation:in .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.full{grid-column:1/-1}
+label{font-weight:600;font-size:.85rem;display:block;margin-bottom:6px;color:var(--heading)}
+input,select{width:100%;padding:12px 13px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:500 .95rem 'Inter',system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
+select option{color:#111}
+input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--p-100)}
+.f.bad input,.f.bad select{border-color:var(--bad);animation:shake .35s}
+.f.good input,.f.good select{border-color:var(--good)}
+.msg{font-size:.77rem;color:var(--bad);min-height:0;max-height:0;overflow:hidden;transition:.25s}
+.f.bad .msg{max-height:34px;margin-top:5px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.up{text-transform:uppercase}
 
-/* stage container */
-.stage{padding:12px 18px 40px;flex:1;perspective:1200px}
-.view{display:none;transform-style:preserve-3d}
-.view.on{display:block}
-/* subtle ambient 3D float for the active card */
-.view.on .card{animation:cardFloat 6s ease-in-out infinite}
-@keyframes cardFloat{0%,100%{transform:rotateX(0) translateY(0) scale(1)}50%{transform:rotateX(2deg) translateY(-6px) scale(1.01)}}
-
-.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:22px 18px;margin-bottom:16px}
-.card h2{font-size:1.25rem;display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.card h2 .ico{width:38px;height:38px;flex:none;border-radius:12px;background:var(--p-100);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
-.card .hint{color:var(--muted);font-size:.86rem;margin-bottom:18px}
-
-/* capture */
-.capture{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cap{border:2px dashed var(--border);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;transition:transform .3s,border-color .3s,background .3s;background:var(--bg)}
-.cap:hover{border-color:var(--primary);background:var(--p-100);transform:translateY(-3px)}
-.cap .ci{font-size:2rem}
-.cap b{display:block;margin-top:6px;color:var(--heading)}
-.cap small{color:var(--muted)}
-.preview{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;background:#0b0b14;min-height:120px;display:none}
-.preview.on{display:block}
-.preview img{width:100%;height:170px;object-fit:contain;display:block;background:#0b0b14}
-.scanline{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);box-shadow:0 0 18px #22d3ee;display:none}
-.scanline.on{display:block}
-.ocrspin{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,11,20,.6);color:#fff;font-size:.85rem;gap:10px}
-.ocrspin.on{display:flex}
-.ocrspin .ring{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#22d3ee;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sample{display:block;margin:12px auto 0;background:none;border:0;color:var(--primary);font-size:.8rem;cursor:pointer;font-weight:600}
-
-/* ocr result fields */
-.ocrfields{margin-top:16px;display:grid;gap:12px}
-.field label{display:block;font-weight:600;font-size:.82rem;margin-bottom:5px;color:var(--heading)}
-.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1.5px solid var(--border);border-radius:12px;font-size:.95rem;font-family:inherit;background:var(--surface);color:var(--text);transition:border-color .25s,box-shadow .25s}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--p-100)}
-.field .err{color:var(--bad);font-size:.78rem;min-height:13px;margin-top:3px}
-.pan-row{display:flex;align-items:center;gap:8px}
-.pan-row input{flex:1;min-width:0}
-.pan-badge{display:none;flex:none;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.pan-badge.ok{display:inline-flex;align-items:center;gap:4px;background:var(--good);color:#fff}
-.pan-badge.bad{display:inline-flex;align-items:center;gap:4px;background:var(--bad);color:#fff}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--good);color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
-
-/* sliders */
-.slider{padding:4px 0 10px}
-.slider input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:var(--p-100);outline:none;cursor:pointer}
-.slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 4px 12px rgba(79,70,229,.5);cursor:pointer}
-.slider input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--primary);border:3px solid #fff;cursor:pointer}
-.slider .row{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-weight:700;color:var(--primary)}
-.slider .row small{font-weight:500;color:var(--muted)}
-
-.consent{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:.85rem;color:var(--muted)}
-.consent input{margin-top:3px;width:17px;height:17px}
-.focr-set{border:1px dashed var(--border);border-radius:12px;padding:10px 12px;margin:12px 0 6px;background:var(--bg)}
-.focr-set summary{cursor:pointer;font-weight:600;font-size:.85rem;color:var(--primary)}
-
-/* nav buttons */
-.btnnav{display:flex;gap:12px;margin-top:20px}
-.btn{position:relative;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-dark)!important;font-weight:700;font-size:.98rem;padding:15px;border:0;border-radius:14px;cursor:pointer;overflow:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s;box-shadow:0 12px 30px -12px rgba(79,70,229,.55)}
-.btn:hover{transform:translateY(-2px)}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:.95rem;cursor:pointer;overflow:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s;background:var(--primary);color:var(--on-dark)!important;box-shadow:0 12px 30px -12px rgba(14,42,99,.4)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(14,42,99,.55)}
+.btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--primary)!important;border:1.5px solid var(--primary);box-shadow:none}
-.btn .shine{position:absolute;top:0;left:-80%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(135deg,var(--accent-400),var(--accent));border:0;color:#fff!important;box-shadow:0 12px 30px -12px rgba(245,130,31,.6)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn .shine{position:absolute;top:0;left:-80%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-20deg)}
+.row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:140px}
 
-/* success/processing */
-.done-card{text-align:center;padding:34px 20px}
-.done-card .ring{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:conic-gradient(var(--primary),var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;animation:spin 4s linear infinite}
-.done-card .ring .in{width:82px;height:82px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;animation:none}
-.done-card h2{font-size:1.5rem;margin-bottom:6px}
-.done-card p{color:var(--muted)}
-.loanno{margin-top:16px;background:var(--bg);border:1px dashed var(--primary);border-radius:14px;padding:14px;font-weight:800;color:var(--primary);font-size:1.05rem;letter-spacing:.03em}
-.statuschip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--a-100);color:#0e7490;font-weight:700;font-size:.85rem;border-radius:999px;padding:8px 16px}
-.dotpulse{width:9px;height:9px;border-radius:50%;background:#0891b2;animation:pulse 1.1s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+/* chips */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip span{display:block;padding:10px 16px;border:1.5px solid var(--border);border-radius:999px;font-weight:600;font-size:.87rem;cursor:pointer;transition:.25s;color:var(--text)}
+.chip input:checked+span{background:var(--primary);color:#fff;border-color:var(--primary)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 
-footer{text-align:center;padding:18px;color:var(--muted);font-size:.78rem}
+/* amount + EMI */
+.amt{font-weight:800;font-size:2.1rem;color:var(--primary);letter-spacing:-.02em;line-height:1.1}
+input[type=range]{padding:0;accent-color:var(--primary);height:26px;border:0;background:transparent;cursor:pointer}
+.emi{background:var(--a-100);border:1px solid rgba(245,130,31,.32);border-radius:14px;padding:13px 16px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.emi b{font-weight:800;font-size:1.25rem;color:#b45309}
+.hint{font-size:.79rem;color:var(--muted);margin-top:6px}
+
+/* PAN card visual */
+.pan{position:relative;width:100%;max-width:420px;aspect-ratio:1.586;margin:0 auto 22px;border-radius:16px;padding:14px 16px;color:#16264d;background:linear-gradient(135deg,#dff0fb 0%,#f7f3d9 55%,#d5ecf7 100%);box-shadow:0 18px 40px rgba(20,30,90,.22);overflow:hidden;transition:transform .6s}
+.pan .top{display:flex;justify-content:space-between;font-weight:700;font-size:10px;line-height:1.2;letter-spacing:.04em;border-bottom:1.5px solid #3b5a9a;padding-bottom:6px}
+.pan .top span:last-child{text-align:right}
+.pan .t2{font-weight:600;font-size:9px;margin:6px 0 4px;color:#3b4f85}
+.pan .body{display:grid;grid-template-columns:1fr 74px;gap:8px}
+.pan small{display:block;font-size:8px;color:#4c5f93;margin-top:5px}
+.pan .v{font-weight:700;font-size:12px;min-height:15px;letter-spacing:.03em;word-break:break-word}
+.pan .no{font-weight:800;font-size:19px;font-family:'Courier New',monospace;letter-spacing:.14em;margin:3px 0 0;min-height:24px}
+.pan .ph{background:#c8d6ee;border-radius:6px;height:88px;display:grid;place-items:center;font-size:28px;border:1px solid #8ea4cc}
+.pan .sig{position:absolute;bottom:10px;right:16px;font-style:italic;font-weight:600;font-size:14px;font-family:'Brush Script MT',cursive;color:#2c3e7a;border-top:1px solid #3b5a9a;padding-top:1px;min-width:100px;text-align:center;overflow:hidden;white-space:nowrap;max-width:50%}
+.pan::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%)}
+.pan.scan::after{animation:sweep 1.4s ease-in-out 1}
+@keyframes sweep{to{transform:translateX(120%)}}
+.pan.ready{animation:pop .7s cubic-bezier(.3,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg)}to{transform:none}}
+.seal{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--good);font-weight:700;margin-bottom:4px;font-size:.9rem}
+
+/* summary */
+.sum{display:grid;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 15px;border-bottom:1px solid var(--border);font-size:.9rem}
+.sum div:last-child{border:0}
+.sum span{color:var(--muted)}
+.sum b{text-align:right;max-width:62%;word-break:break-word}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.85rem;color:var(--muted);font-weight:400}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--primary);flex:none}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--heading);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:.9rem;max-width:90vw;text-align:center;transition:transform .45s cubic-bezier(.3,1.4,.4,1);z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toast.on{transform:translate(-50%,0)}
+
+/* states */
+.center{text-align:center}
+.spin{width:54px;height:54px;border:5px solid var(--p-100);border-top-color:var(--primary);border-radius:50%;margin:28px auto 18px;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.tick{width:90px;height:90px;margin:6px auto 14px}
+.tick circle{fill:none;stroke:var(--good);stroke-width:5;stroke-dasharray:290;stroke-dashoffset:290;animation:dr .7s .1s forwards}
+.tick path{fill:none;stroke:var(--good);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .7s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ref{display:inline-flex;align-items:center;gap:10px;background:var(--a-100);border:2px dashed var(--accent);border-radius:16px;padding:12px 18px;font-weight:800;font-size:1.3rem;font-family:'Courier New',monospace;letter-spacing:.06em;margin:8px 0 4px;word-break:break-all;color:#a4500a}
+.ref button{border:0;background:var(--primary);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:.72rem}
+.status{display:inline-flex;gap:8px;align-items:center;background:var(--p-100);color:var(--primary-600);font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:999px;margin:12px 0}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
+.big{font-weight:700;font-size:1.05rem;line-height:1.4;max-width:460px;margin:16px auto;color:var(--heading)}
+.tl{list-style:none;padding:0;margin:20px auto 0;max-width:330px;text-align:left;display:grid;gap:11px;font-size:.9rem}
+.tl li{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.tl li:before{content:"✓";width:23px;height:23px;flex:none;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:12px}
+.tl li.w:before{content:"";background:var(--accent);animation:pulse 1.2s infinite}
+
+/* responsive */
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;padding:12px;gap:12px}
+  aside{position:static;padding:18px;gap:16px}
+  .steps{grid-template-columns:repeat(5,1fr);gap:4px}
+  .steps li{flex-direction:column;font-size:.66rem;text-align:center;gap:5px}
+  .steps li b{width:24px;height:24px;font-size:.72rem}
+  .quote{min-height:0;font-size:.9rem}
+  .side-foot{display:none}
+  main{padding:22px 16px;min-height:0}
+  .grid{grid-template-columns:1fr}
+  h1{font-size:1.45rem}
+  .pan{aspect-ratio:auto;padding:12px 14px 44px}
+  .pan .no{font-size:16px}
+  .pan .ph{height:78px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="appbar">
-    <div class="logo">₹</div>
-    <h1>Loan Application</h1>
-    <span class="sum" id="stepPct">0%</span>
-    <button id="logoutLink">Sign out</button>
-  </header>
-
-  <div class="track" id="track"><div class="seg"><i id="trackFill"></i></div></div>
-  <div class="steps" id="steps">
-    <span class="st active"><span class="dot"></span>PAN</span>
-    <span class="st"><span class="dot"></span>Aadhaar</span>
-    <span class="st"><span class="dot"></span>Income</span>
-    <span class="st"><span class="dot"></span>Loan</span>
-    <span class="st"><span class="dot"></span>Submit</span>
+<div class="wrap">
+<aside>
+  <a class="brand" href="index.html" aria-label="Financily — home">
+    <img src="assets/financily-logo.png" alt="Financily — Your Financial Growth Partner">
+  </a>
+  <ol class="steps" id="steps">
+    <li><b>1</b>PAN</li>
+    <li><b>2</b>Mobile</li>
+    <li><b>3</b>Work</li>
+    <li><b>4</b>Bank</li>
+    <li><b>5</b>Review</li>
+  </ol>
+  <div class="quote" id="quote"></div>
+  <div class="side-foot">
+    <span>Money in minutes.</span>
+    <button id="logoutLink" type="button">Sign out</button>
   </div>
+</aside>
 
-  <main class="stage">
+<main>
+  <div class="bar"><div id="bar"></div></div>
 
-    <!-- STEP 1: PAN -->
-    <section class="view on" id="viewPan">
-      <div class="card">
-        <h2><span class="ico">🪪</span>Step 1 · PAN card</h2>
-        <p class="hint">Upload a photo or use your camera. We’ll read your details automatically.</p>
-        <div class="capture">
-          <div class="cap" data-cap="pan" data-cam="false"><span class="ci">🖼️</span><b>Upload</b><small>Gallery / file</small></div>
-          <div class="cap" data-cap="pan" data-cam="true"><span class="ci">📷</span><b>Camera</b><small>Take photo</small></div>
-        </div>
-        <div class="preview" id="panPrev"><img id="panImg"><div class="scanline" id="panScan"></div><div class="ocrspin" id="panSpin"><span class="ring"></span>Reading card…</div></div>
-        <p class="hint" style="margin-bottom:0">🧠 OCR reads your card with Puter.js cloud OCR (fall back to in-browser Tesseract). Your image is processed for text extraction only.</p>
-      <button class="sample" id="panSample">Use sample card (demo)</button>
-        <div class="ocrfields" id="panFields">
-          <div class="field"><label>PAN number</label><div class="pan-row"><input id="panNo" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase"><button type="button" id="panVerifyBtn" class="btn ghost" style="flex:none;padding:11px 16px;font-size:.84rem">Verify PAN</button><span id="panBadge" class="pan-badge"></span></div><p class="hint" style="margin:6px 0 0">Enter your PAN (or scan/upload your card above), then tap <b>Verify PAN</b>.</p></div>
-          <div id="panMore" style="display:none">
-            <div class="field"><label>Full name (from PAN)</label><input id="panName" placeholder="Name on PAN" maxlength="60"></div>
-            <div class="field"><label>Date of birth (if present)</label><input id="panDob" type="date"></div>
+  <!-- STEP 1: PAN -->
+  <section id="s0" class="show">
+    <div id="p0a">
+      <h1>Let’s start with your PAN</h1>
+      <p class="sub">Type your details and watch your PAN card build itself.</p>
+      <div class="pan" id="card1">
+        <div class="top"><span>आयकर विभाग<br>INCOME TAX DEPARTMENT</span><span>भारत सरकार<br>GOVT. OF INDIA</span></div>
+        <div class="t2">Permanent Account Number Card</div>
+        <div class="body">
+          <div>
+            <small>Permanent Account Number</small><div class="no" id="cNo">&nbsp;</div>
+            <small>Name</small><div class="v" id="cName"></div>
+            <small>Father’s Name</small><div class="v" id="cFat"></div>
+            <small>Date of birth</small><div class="v" id="cDob"></div>
           </div>
-          <div class="err"></div>
+          <div class="ph">👤</div>
         </div>
-        <div class="btnnav"><button class="btn" id="panNext">Continue <span class="shine"></span></button></div>
+        <div class="sig" id="cSig"></div>
       </div>
-    </section>
-
-    <!-- STEP 2: AADHAAR -->
-    <section class="view" id="viewAad">
-      <div class="card">
-        <h2><span class="ico">🆔</span>Step 2 · Aadhaar</h2>
-        <p class="hint">Upload or capture your Aadhaar. We’ll auto-fill from it.</p>
-        <div class="capture">
-          <div class="cap" data-cap="aad" data-cam="false"><span class="ci">🖼️</span><b>Upload</b><small>Gallery / file</small></div>
-          <div class="cap" data-cap="aad" data-cam="true"><span class="ci">📷</span><b>Camera</b><small>Take photo</small></div>
-        </div>
-        <div class="preview" id="aadPrev"><img id="aadImg"><div class="scanline" id="aadScan"></div><div class="ocrspin" id="aadSpin"><span class="ring"></span>Reading card…</div></div>
-        <button class="sample" id="aadSample">Use sample card (demo)</button>
-        <div class="ocrfields" id="aadFields">
-          <div class="field"><label>Full name (from Aadhaar)</label><input id="aadName" placeholder="Name on Aadhaar"></div>
-          <div class="field"><label>Aadhaar number</label><input id="aadNo" placeholder="XXXX XXXX 1234" maxlength="14"></div>
-          <div class="field"><label>Date of birth</label><input id="aadDob" type="date"></div>
-          <div class="field"><label>Pincode (if available)</label><input id="aadPin" maxlength="6"></div>
-          <div class="err"></div>
-        </div>
-        <div class="btnnav"><button class="btn ghost" id="aadBack">Back</button><button class="btn" id="aadNext">Save & continue <span class="shine"></span></button></div>
+      <div class="grid">
+        <div class="f full"><label for="pan">PAN number</label><input id="pan" class="up" maxlength="10" placeholder="ABCPE1234F" autocomplete="off"><div class="msg">Enter a valid individual PAN: 5 letters, 4 digits, 1 letter (4th letter P).</div></div>
+        <div class="f full"><label for="name">Full name (as on PAN)</label><input id="name" class="up" placeholder="RAHUL KUMAR SHARMA" autocomplete="name"><div class="msg">Enter your full name.</div></div>
+        <div class="f"><label for="father">Father’s name</label><input id="father" class="up" placeholder="SURESH SHARMA"><div class="msg">Enter your father’s name.</div></div>
+        <div class="f"><label for="dob">Date of birth</label><input id="dob" type="date"><div class="msg">You must be 21 to 58 years old.</div></div>
       </div>
-    </section>
+      <div class="row"><button class="btn gold" id="gen" type="button">Generate my PAN card</button></div>
+    </div>
+    <div id="p0b" hidden class="center">
+      <h1>Is this your PAN card?</h1>
+      <p class="sub">Check every letter. A small typo can delay approval.</p>
+      <div id="cardSlot"></div>
+      <div class="seal">✔ Card generated from your entries</div>
+      <div class="row"><button class="btn ghost" id="edit" type="button">No, edit details</button><button class="btn" id="conf" type="button">Yes, confirm</button></div>
+    </div>
+  </section>
 
-    <!-- STEP 3: INCOME / CONTACT / CREDIT -->
-    <section class="view" id="viewIncome">
-      <div class="card">
-        <h2><span class="ico">💼</span>Employment & income</h2>
-        <p class="hint">Used to compute your eligibility.</p>
-        <div class="field"><label>Mobile number (for updates)</label><input id="eMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"><div class="err"></div></div>
-        <div class="field"><label>Employment type</label><select id="eType"><option value="">Select</option><option>Salaried</option><option>Self-employed</option><option>Business</option><option>Student</option></select><div class="err"></div></div>
-        <div class="field"><label>Employer / Business name</label><input id="eOrg" placeholder="Company or firm" maxlength="80"><div class="err"></div></div>
-        <div class="field"><label>Monthly income (₹)</label><input id="eIncome" type="number" placeholder="50000"><div class="err"></div></div>
-        <div class="field"><label>Existing monthly EMI (₹)</label><input id="eEmi" type="number" placeholder="0"><div class="err"></div></div>
-        <div class="field"><label>CIBIL score range</label><select id="cibilRange"><option value="">Select range</option><option>Outstanding (900–750)</option><option>Good (749–650)</option><option>Fair (649–550)</option><option>Poor (below 550)</option></select><div class="err"></div></div>
-        <div class="btnnav"><button class="btn ghost" id="incBack">Back</button><button class="btn" id="incNext">Save & continue <span class="shine"></span></button></div>
-      </div>
-    </section>
+  <!-- STEP 2: MOBILE -->
+  <section id="s1">
+    <h2>Your mobile number</h2>
+    <p class="sub">We’ll send a 6-digit code to verify it’s you.</p>
+    <div class="f"><label for="mobile">Mobile number</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="9876543210" autocomplete="tel-national"><div class="msg">Enter a 10-digit number starting with 6, 7, 8 or 9.</div></div>
+    <div id="otpBox" hidden style="margin-top:16px">
+      <div class="f"><label for="otp">Enter OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code"><div class="msg">Enter the 6-digit code.</div></div>
+      <div class="hint" id="otpHint">Check your messages for the 6-digit code.</div>
+    </div>
+    <div class="row"><button class="btn ghost" data-back type="button">Back</button><button class="btn" id="otpBtn" type="button">Send OTP</button></div>
+  </section>
 
-    <!-- STEP 4: LOAN -->
-    <section class="view" id="viewLoan">
-      <div class="card">
-        <h2><span class="ico">💰</span>Loan request</h2>
-        <p class="hint">Drag to set amount & tenure.</p>
-        <div class="slider">
-          <label>Loan amount</label>
-          <input id="lAmt" type="range" min="10000" max="1000000" step="10000" value="200000">
-          <div class="row"><small>₹10,000</small><span id="lAmtVal">₹2,00,000</span><small>₹10,00,000</small></div>
-        </div>
-        <div class="slider">
-          <label>Tenure</label>
-          <input id="lTen" type="range" min="3" max="36" step="1" value="12">
-          <div class="row"><small>3 mo</small><span id="lTenVal">12 months</span><small>36 mo</small></div>
-        </div>
-        <div class="field"><label>Purpose</label><select id="lPurpose"><option value="">Select</option><option>Medical emergency</option><option>Education</option><option>Business expansion</option><option>Home renovation</option><option>Wedding</option><option>Other</option></select><div class="err"></div></div>
-        <div class="btnnav"><button class="btn ghost" id="loanBack">Back</button><button class="btn" id="loanNext">Review & submit <span class="shine"></span></button></div>
-      </div>
-    </section>
+  <!-- STEP 3: WORK + LOAN -->
+  <section id="s2">
+    <h2>Work and loan amount</h2>
+    <p class="sub">Steady income gets you a faster yes.</p>
+    <label>Employment type</label>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="emp" value="Salaried" checked><span>Salaried</span></label>
+      <label class="chip"><input type="radio" name="emp" value="Self-employed"><span>Self-employed</span></label>
+      <label class="chip"><input type="radio" name="emp" value="Business owner"><span>Business owner</span></label>
+    </div>
+    <div class="grid">
+      <div class="f"><label for="company">Company / business name</label><input id="company" autocomplete="organization"><div class="msg">Enter your company name.</div></div>
+      <div class="f"><label for="income">Monthly income (₹)</label><input id="income" type="number" inputmode="numeric" min="0" placeholder="35000"><div class="msg">Minimum monthly income is ₹15,000.</div></div>
+      <div class="f"><label for="exp">Work experience</label><select id="exp"><option value="">Select</option><option>Less than 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>5+ years</option></select><div class="msg">Select your experience.</div></div>
+      <div class="f"><label for="tenure">Repayment period</label><select id="tenure"><option value="6">6 months</option><option value="12" selected>12 months</option><option value="18">18 months</option><option value="24">24 months</option></select></div>
+    </div>
+    <div style="margin-top:20px">
+      <label for="amount">Loan amount</label>
+      <div class="amt" id="amtOut">₹50,000</div>
+      <input id="amount" type="range" min="10000" max="500000" step="5000" value="50000">
+    </div>
+    <div class="emi"><span>Estimated EMI<br><small class="hint">Indicative, at 16% p.a. reducing</small></span><b id="emiOut">₹0</b></div>
+    <div class="row"><button class="btn ghost" data-back type="button">Back</button><button class="btn" data-next type="button">Continue</button></div>
+  </section>
 
-    <!-- STEP 5: SUBMIT -->
-    <section class="view" id="viewSubmit">
-      <div class="card">
-        <h2><span class="ico">✅</span>Review & submit</h2>
-        <p class="hint">Confirm everything looks right.</p>
-        <div class="ocrfields" id="summary"></div>
-        <div class="field"><label>Mobile number (for updates)</label><input id="reviewMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
-        <div class="consent" style="margin-top:14px">
-          <input type="checkbox" id="consent">
-          <span>I confirm the details are accurate and authorize verification.</span>
-        </div>
-        <div class="btnnav"><button class="btn ghost" id="subBack">Back</button><button class="btn" id="submitBtn">Submit application <span class="shine"></span></button></div>
-        <div class="err" id="submitErr" style="text-align:center"></div>
-      </div>
-    </section>
+  <!-- STEP 4: BANK -->
+  <section id="s3">
+    <h2>Where should we send the money?</h2>
+    <p class="sub">Funds go straight to this account.</p>
+    <div class="grid">
+      <div class="f"><label for="bank">Bank name</label><input id="bank" placeholder="State Bank of India"><div class="msg">Enter your bank name.</div></div>
+      <div class="f"><label for="holder">Account holder name</label><input id="holder" class="up"><div class="msg">Enter the name on the account.</div></div>
+      <div class="f"><label for="acc">Account number</label><input id="acc" inputmode="numeric" maxlength="18"><div class="msg">Enter 9 to 18 digits.</div></div>
+      <div class="f"><label for="acc2">Confirm account number</label><input id="acc2" inputmode="numeric" maxlength="18"><div class="msg">Account numbers don’t match.</div></div>
+      <div class="f full"><label for="ifsc">IFSC code</label><input id="ifsc" class="up" maxlength="11" placeholder="SBIN0001234"><div class="msg">IFSC has 4 letters, a 0, then 6 letters or digits.</div></div>
+    </div>
+    <div class="row"><button class="btn ghost" data-back type="button">Back</button><button class="btn" data-next type="button">Review application</button></div>
+  </section>
 
-    <!-- DONE -->
-    <section class="view" id="viewDone">
-      <div class="card done-card">
-        <div class="ring"><div class="in">⏳</div></div>
-        <h2>Your loan is under process</h2>
-        <p>Our team is reviewing your application. You’ll get an update on your phone shortly.</p>
-        <div class="loanno">Loan No. <span id="loanNo">——</span></div>
-        <div class="statuschip"><span class="dotpulse"></span>UNDER PROCESS</div>
-        <div class="btnnav"><button class="btn" id="doneHome">Back to home</button></div>
-      </div>
-    </section>
+  <!-- STEP 5: REVIEW -->
+  <section id="s4">
+    <h2>Review and submit</h2>
+    <p class="sub">One last look. Everything correct?</p>
+    <div class="sum" id="sum"></div>
+    <label class="chk"><input type="checkbox" id="consent"><span>I confirm the details are true and I agree to a credit check and the loan terms.</span></label>
+    <div class="row"><button class="btn ghost" data-back type="button">Back</button><button class="btn gold" id="submit" type="button">Submit application</button></div>
+  </section>
 
-  </main>
-  <footer>Financily Technologies Pvt. Ltd. © 2026</footer>
+  <!-- SUBMITTING -->
+  <section id="s5" class="center">
+    <div class="spin"></div>
+    <h2>Submitting securely…</h2>
+    <p class="sub" id="subQ" style="font-size:1rem;min-height:56px;max-width:420px;margin:0 auto"></p>
+  </section>
+
+  <!-- DONE -->
+  <section id="s6" class="center">
+    <svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg>
+    <h1>Application received</h1>
+    <p class="sub" style="margin-bottom:6px">Your reference number</p>
+    <div class="ref"><span id="refNo"></span><button id="copy" type="button">Copy</button></div><br>
+    <div class="status"><i></i>Your application is under process</div>
+    <div class="big" id="finalQ"></div>
+    <ul class="tl"><li>Application submitted</li><li>PAN and mobile verified</li><li class="w">Credit check in progress</li></ul>
+    <p class="hint" style="margin-top:18px">Keep this reference number to track your loan.</p>
+    <div class="row"><button class="btn ghost" id="doneHome" type="button">Back to home</button></div>
+  </section>
+</main>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<!-- Puter.js (cloud OCR via puter.ai.img2txt). Loads global `puter`.
-     No SRI/integrity: the CDN sends no CORS headers, so crossorigin="anonymous"
-     + integrity would fail the load. Instead we load defensively: an
-     onerror handler records failure, and runOcr() already falls back to
-     in-browser Tesseract.js when puter.ai.img2txt is unavailable. -->
-<script src="https://js.puter.com/v2/" onerror="window.__puterOcrDown=true;console.warn('Puter.js failed to load; using Tesseract OCR')"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script type="module">
 import { auth } from './src/firebase.js';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { createWorker } from 'tesseract.js';
 
-gsap.registerPlugin();
-
-// ---------- Auth guard + logout ----------
-onAuthStateChanged(auth, user => { if (!user) window.location.replace('index.html'); });
+// ---------- Auth guard + sign out ----------
+onAuthStateChanged(auth, user => { if (!user) window.location.replace('login.html'); });
 document.getElementById('logoutLink').addEventListener('click', () => {
-  signOut(auth)
-    .then(() => { /* Sign-out successful — onAuthStateChanged redirects to index.html */ })
-    .catch(err => { console.error('Sign out failed:', err); });
+  signOut(auth).catch(err => console.error('Sign out failed:', err));
 });
-// OCR runs through the server proxy; no client-side keys.
 
-// ---------- Step management ----------
-const stepOrder = ['viewPan','viewAad','viewIncome','viewLoan','viewSubmit','viewDone'];
-let cur = 0;
-const segs = document.querySelectorAll('#steps .st');
-function goTo(i){
-  const old = document.getElementById(stepOrder[cur]);
-  const next = document.getElementById(stepOrder[i]);
-  gsap.to(old, { autoAlpha:0, rotateX:-24, y:-18, scale:.96, duration:.3, ease:'power2.in' });
-  old.classList.remove('on');
-  next.classList.add('on');
-  gsap.fromTo(next,
-    { autoAlpha:0, rotateX:24, y:30, scale:.96 },
-    { autoAlpha:1, rotateX:0, y:0, scale:1, duration:.55, ease:'back.out(1.6)' });
-  cur = i;
-  const pct = Math.round((i / 5) * 100);
-  document.getElementById('stepPct').textContent = pct + '%';
-  document.getElementById('trackFill').style.width = pct + '%';
-  segs.forEach((s, idx) => {
-    s.classList.toggle('active', idx === i);
-    s.classList.toggle('done', idx < i);
-  });
-}
-
-// ---------- Capture (file / camera) ----------
+// ---------- helpers ----------
 const $ = id => document.getElementById(id);
-function errEl(container){
-  let e = container.querySelector('.err');
-  if (!e){ e = document.createElement('div'); e.className = 'err'; container.appendChild(e); }
-  return e;
+const Q = {
+  0: ["Every big journey begins with one honest detail.", "Your PAN is your financial fingerprint. Let’s get it right.", "Small details today, big breathing room tomorrow."],
+  1: ["A number you trust opens a door you need.", "Verified today, funded tomorrow.", "One tap of trust, and we’re halfway there."],
+  2: ["Your hard work is your best collateral.", "Dream big. Borrow smart. Repay smoothly.", "Earn with pride, borrow with a plan."],
+  3: ["Almost there. Your money is on its way to this account.", "Right account, right now. Double-check and you’re set.", "Good finances are built on tiny, careful steps."],
+  4: ["Great things are one click away. Review, then leap.", "You’ve done the hard part. Now say yes to your plan."]
+};
+const good = {
+  pan: ["PAN looks perfect. Nice start!", "Great, that’s a valid PAN."],
+  name: ["Lovely. A name worth lending to!"],
+  father: ["Got it. Family first."],
+  dob: ["Date locked in. Age is just a number."],
+  mobile: ["Number saved. Your phone is about to buzz!"],
+  otp: ["Verified! Trust unlocked."],
+  company: ["Great employer. Great future."],
+  income: ["Strong income. Your plan is taking shape."],
+  exp: ["Experience counts. Thank you."],
+  bank: ["Bank noted. Money loves a good address."],
+  holder: ["Name noted."],
+  acc: ["Account captured."],
+  acc2: ["Matched! Careful and clever."],
+  ifsc: ["IFSC verified. Almost done!"]
+};
+const V = {
+  pan: s => /^[A-Z]{5}\d{4}[A-Z]$/.test(s) && s.charAt(3) === 'P',
+  name: s => s.trim().length >= 3,
+  father: s => s.trim().length >= 3,
+  dob: s => { if (!s) return false; const a = (Date.now() - new Date(s)) / 31557600000; return a >= 21 && a <= 58; },
+  mobile: s => /^[6-9]\d{9}$/.test(s),
+  otp: s => /^\d{6}$/.test(s),
+  company: s => s.trim().length >= 2,
+  income: s => +s >= 15000,
+  exp: s => !!s,
+  bank: s => s.trim().length >= 2,
+  holder: s => s.trim().length >= 3,
+  acc: s => /^\d{9,18}$/.test(s),
+  acc2: s => s === $('acc').value && V.acc(s),
+  ifsc: s => /^[A-Z]{4}0[A-Z0-9]{6}$/.test(s)
+};
+const FIELDS = { 0: ["pan", "name", "father", "dob"], 1: ["mobile"], 2: ["company", "income", "exp"], 3: ["bank", "holder", "acc", "acc2", "ifsc"] };
+let step = 0, verified = false, tt, otpSent = false;
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+function toast(t) {
+  const e = $('toast');
+  e.textContent = t;
+  e.classList.add('on');
+  clearTimeout(tt);
+  tt = setTimeout(() => e.classList.remove('on'), 2800);
 }
-const caps = document.querySelectorAll('.cap');
-caps.forEach(cap => {
-  cap.addEventListener('click', () => {
-    const kind = cap.dataset.cap;
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*,.pdf';
-    if (cap.dataset.cam === 'true') input.setAttribute('capture','environment');
-    input.addEventListener('change', () => {
-      const f = input.files[0];
-      if (f) processCard(kind, f);
-    });
-    input.click();
-  });
+function setQuote(s) {
+  const q = $('quote');
+  q.classList.add('out');
+  setTimeout(() => { q.textContent = '“' + rnd(Q[Math.min(s, 4)]) + '”'; q.classList.remove('out'); }, 280);
+}
+function check(id, show) {
+  const el = $(id), ok = V[id](el.value), f = el.closest('.f');
+  if (show) { f.classList.toggle('bad', !ok); f.classList.toggle('good', ok); }
+  return ok;
+}
+document.querySelectorAll('input.up').forEach(i => i.addEventListener('input', () => { i.value = i.value.toUpperCase(); }));
+['mobile', 'otp', 'acc', 'acc2'].forEach(id => $(id).addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); }));
+Object.keys(V).forEach(id => {
+  const el = $(id);
+  el.addEventListener('blur', () => { if (el.value) check(id, true); });
+  el.addEventListener('change', () => { if (check(id, true) && good[id]) toast('✨ ' + rnd(good[id])); });
+  el.addEventListener('input', () => { if (el.closest('.f').classList.contains('bad')) check(id, true); });
 });
+const fmtDob = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return d + '/' + m + '/' + y; };
+const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
 
-function readAsDataURL(file){
-  return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+// ---------- PAN card visual ----------
+function card() {
+  $('cNo').textContent = $('pan').value || '\u00a0';
+  $('cName').textContent = $('name').value;
+  $('cFat').textContent = $('father').value;
+  $('cDob').textContent = fmtDob($('dob').value);
+  $('cSig').textContent = ($('name').value.split(' ')[0] || '');
 }
+['pan', 'name', 'father', 'dob'].forEach(id => $(id).addEventListener('input', card));
 
-async function processCard(kind, file){
-  const isPdf = file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name || ''));
-  const img = kind === 'pan' ? $('panImg') : $('aadImg');
-  const prev = kind === 'pan' ? $('panPrev') : $('aadPrev');
-  const fields = kind === 'pan' ? $('panFields') : $('aadFields');
-  const scan = kind === 'pan' ? $('panScan') : $('aadScan');
-  const spin = kind === 'pan' ? $('panSpin') : $('aadSpin');
-  if (!isPdf) { img.src = await readAsDataURL(file); }   // PDFs can't preview in <img>
-  prev.classList.add('on');
-  scan.classList.add('on'); spin.classList.add('on');
-  gsap.fromTo(scan, { top: '0%' }, { top: '100%', duration: 1.1, repeat: 3, yoyo: true, ease: 'power1.inOut', onComplete(){ scan.classList.remove('on'); } });
-  try {
-    const text = await runOcr(file);
-    const parsed = kind === 'pan' ? parsePan(text) : parseAadhaar(text);
-    fillOcr(kind, parsed);
-  } catch(e) {
-    console.error('OCR failed:', e);
-    errEl(fields).textContent = (e && e.message) || 'OCR failed. Please try a clearer image.';
-  }
-  setTimeout(() => spin.classList.remove('on'), 1200);
-}
-
-// ---------- OCR (Tesseract) ----------
-// ---------- OCR: in-browser Tesseract.js (no server required) ----------
-let worker = null;
-// Normalise the card photo for OCR: fit to a max dimension, convert to
-// grayscale, and stretch contrast to full range. This removes lighting
-// variance and shadows that make OCR engines misread text.
-function enhanceImage(file, max = 1600){
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      let w = img.naturalWidth, h = img.naturalHeight;
-      const s = Math.min(1, max / Math.max(w, h));
-      w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const ctx = cv.getContext('2d');
-      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, w, h);
-      const id = ctx.getImageData(0, 0, w, h), d = id.data;
-      let lo = 255, hi = 0;
-      for (let i = 0; i < d.length; i += 4){
-        const g = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
-        d[i] = d[i+1] = d[i+2] = g;
-        if (g < lo) lo = g; if (g > hi) hi = g;
-      }
-      const range = (hi - lo) || 1;
-      for (let i = 0; i < d.length; i += 4){
-        d[i] = d[i+1] = d[i+2] = Math.round((d[i] - lo) / range * 255);
-      }
-      ctx.putImageData(id, 0, 0);
-      URL.revokeObjectURL(url);
-      cv.toBlob(b => b ? resolve(b) : reject(new Error('encode failed')), 'image/png');
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image decode failed')); };
-    img.src = url;
+// ---------- navigation ----------
+function go(n) {
+  document.querySelectorAll('main section').forEach(s => s.classList.remove('show'));
+  $('s' + n).classList.add('show');
+  step = n;
+  document.querySelectorAll('#steps li').forEach((li, i) => {
+    li.classList.toggle('on', i === n);
+    li.classList.toggle('done', i < n);
   });
+  $('bar').style.width = Math.min(n, 5) / 5 * 100 + '%';
+  if (n <= 4) setQuote(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function validate(s) {
+  let ok = true;
+  (FIELDS[s] || []).forEach(id => { if (!check(id, true)) ok = false; });
+  if (!ok) {
+    const b = document.querySelector('#s' + s + ' .f.bad input,#s' + s + ' .f.bad select');
+    if (b) b.focus();
+    toast('Almost there. Fix the highlighted field.');
+  }
+  return ok;
 }
 
-async function runOcr(file){
-  // Cloud OCR via Puter.js (puter.ai.img2txt) — more accurate on card photos.
-  // PDFs are passed straight to Puter (it reads them via Mistral); Tesseract.js
-  // cannot read PDFs, so PDF paths require Puter to be available.
-  const isPdf = file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name || ''));
-  const enhanced = isPdf ? file : await enhanceImage(file);
-  if (window.puter && puter.ai && typeof puter.ai.img2txt === 'function') {
+// ---------- step 1: PAN ----------
+$('gen').addEventListener('click', () => {
+  if (!validate(0)) return;
+  card();
+  const c = $('card1');
+  $('cardSlot').appendChild(c);
+  c.classList.remove('scan', 'ready');
+  void c.offsetWidth;
+  c.classList.add('scan', 'ready');
+  $('p0a').hidden = true;
+  $('p0b').hidden = false;
+  toast('🔍 Reading your details…');
+  setTimeout(() => toast('Your PAN card is ready. Please confirm.'), 1500);
+});
+$('edit').addEventListener('click', () => {
+  $('p0a').insertBefore($('card1'), $('p0a').querySelector('.grid'));
+  $('p0b').hidden = true;
+  $('p0a').hidden = false;
+  toast('Edit away. We’ll wait.');
+});
+$('conf').addEventListener('click', () => { toast('PAN confirmed. You’re on a roll!'); go(1); });
+
+// ---------- step 2: mobile + OTP ----------
+$('otpBtn').addEventListener('click', async () => {
+  if (!verified && !otpSent) {
+    if (!check('mobile', true)) { toast('Enter a valid mobile number first.'); return; }
+    const btn = $('otpBtn');
+    btn.disabled = true;
+    let sent = false;
     try {
-      const text = await puter.ai.img2txt(enhanced);
-      if (text && String(text).trim()) return String(text).trim();
-    } catch(e) {
-      console.warn('Puter OCR failed, falling back to Tesseract:', e);
+      if (window.FIN_AUTH) { await window.FIN_AUTH.send($('mobile').value, 'mobile'); sent = true; }
+    } catch (e) { console.warn('OTP send failed:', e.message); }
+    btn.disabled = false;
+    $('otpBox').hidden = false;
+    $('mobile').readOnly = true;
+    $('otpBtn').textContent = 'Verify and continue';
+    otpSent = true;
+    $('otpHint').textContent = sent
+      ? 'Check your messages for the 6-digit code.'
+      : 'Demo mode: enter any 6 digits. Connect your SMS gateway for live OTPs.';
+    $('otp').focus();
+    toast(sent ? '📲 OTP sent to +91 ' + $('mobile').value : '📲 Demo OTP: enter any 6 digits');
+    return;
+  }
+  if (!check('otp', true)) { toast('Enter the 6-digit code.'); return; }
+  const btn = $('otpBtn');
+  btn.disabled = true;
+  let ok = true;
+  try {
+    if (window.FIN_AUTH && otpSent && !$('otpHint').textContent.startsWith('Demo')) {
+      ok = await window.FIN_AUTH.verify($('mobile').value, 'mobile', $('otp').value);
     }
-  }
-  if (isPdf) {
-    throw new Error('PDF OCR requires Puter.js, which is not available right now. Please upload an image.');
-  }
-  const dataUrl = await readAsDataURL(enhanced);
-  if (!worker) worker = await createWorker('eng');
-  const { data } = await worker.recognize(dataUrl);
-  return data.text || '';
-}
-// Cards print names either as "Rahul Sharma" (Title Case) or, far more
-// commonly on PAN/Aadhaar, as all-caps "RAHUL SHARMA". We scan for both, but
-// reject candidates whose words are known field labels / headers (so a name
-// like "RAHUL SHARMA" wins over "Permanent Account Number").
-const NAME_BAD = new Set(['permanent','account','number','identification','authority','income','tax','department','government','govt','india','father','mother','spouse','husband','address','date','birth','signature','male','female','election','commission','card','name','republic','hindustan','bharat','delhi','pune','mumbai','chennai','kolkata','hyderabad','bengaluru','maharashtra','karnataka','tamil','nadu','pradesh','unique','director','manager','chairman','country','state','ward','village','district','pin','pincode','dob','valid','through','under','renewal']);
-function pickName(text){
-  const ok = (phrase) => {
-    const toks = phrase.toLowerCase().split(/[^a-z]+/).filter(Boolean);
-    return toks.length > 0 && !toks.some((t) => NAME_BAD.has(t));
-  };
-  const titles = text.match(/[A-Z][a-z]+(?: [A-Z][a-z]+){1,2}/g) || [];
-  for (const t of titles) if (ok(t)) return t;
-  const caps = text.match(/\b[A-Z]{3,}(?: [A-Z]{3,}){1,2}\b/g) || [];
-  for (const c of caps) if (ok(c)) return c;
-  return '';
-}
-
-function parseDob(text){
-  // Robust DOB extraction for PAN/Aadhaar. Handles DD/MM/YYYY, DD-MM-YYYY,
-  // DD.MM.YYYY, DD MM YYYY and 2-digit years; validates the resulting date;
-  // returns ISO YYYY-MM-DD (or '' when nothing valid is found).
-  const re = /(?:^|[^\d])(\d{1,2})[\/\.\- ]+(\d{1,2})[\/\.\- ]+(\d{2,4})(?=$|[^\d])/g;
-  let m;
-  while ((m = re.exec(text))){
-    const d = +m[1], mo = +m[2];
-    const yrRaw = m[3];
-    const y = yrRaw.length === 2 ? (+yrRaw >= 70 ? 1900 + +yrRaw : 2000 + +yrRaw) : +yrRaw;
-    if (mo < 1 || mo > 12) continue;
-    const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
-    const dim = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
-    if (d < 1 || d > dim) continue;
-    return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-  }
-  return '';
-}
-
-function parsePan(text){
-  // A PAN is exactly 10 characters (5 letters, 4 digits, 1 letter). Require a
-  // full word boundary on both sides so we never match a substring of a longer
-  // alphanumeric token (e.g. inside a larger ID).
-  const up = text.toUpperCase();
-  const m = up.match(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/);
-  const pan = m ? m[0] : '';
-  const dob = parseDob(text);
-  return { pan, dob, name: pickName(text) };
-}
-function parseAadhaar(text){
-  // Accept only a 12-digit Aadhaar candidate that appears as its own token
-  // (not embedded in a longer number) AND passes the Verhoeff checksum.
-  let cleaned = '';
-  const re = /(?:^|[^\d])(\d{4}\s?\d{4}\s?\d{4})(?=$|[^\d])/g;
-  let m;
-  while ((m = re.exec(text)) && !cleaned){
-    const c = m[1].replace(/\D/g,'');
-    if (c.length === 12 && verhoeff(c)) cleaned = c;
-  }
-  const pinM = text.match(/\b\d{6}\b/);
-  return {
-    aadhaar: cleaned,
-    aadhaarMask: cleaned ? 'XXXX XXXX ' + cleaned.slice(-4) : '',
-    name: pickName(text),
-    dob: parseDob(text),
-    pincode: pinM ? pinM[0] : ''
-  };
-}
-// JavaScript Regex for PAN format validation
-function isValidPAN(pan) {
-  const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
-  return panRegex.test(pan);
-}
-
-/**
- * Validates a PAN number and checks if it belongs exclusively to an Individual.
- *
- * @param {string} pan - The PAN number to check (e.g., "ABCDE1234F")
- * @returns {object} - Verification result with status and message
- */
-function verifyIndividualPan(pan) {
-  // 1. Standard PAN format regex: 5 letters, 4 numbers, 1 letter
-  const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
-
-  if (!pan || typeof pan !== 'string') {
-    return { status: 'invalid', message: 'PAN is required and must be a string.' };
-  }
-
-  const cleanPan = pan.trim().toUpperCase();
-
-  // 2. Check basic syntax
-  if (!panRegex.test(cleanPan)) {
-    return { status: 'invalid', message: 'Invalid PAN format.' };
-  }
-
-  // 3. Extract the 4th letter (index 3) which denotes Holder Type
-  const holderType = cleanPan.charAt(3);
-
-  // 4. Check if the 4th letter is 'P' (Individual)
-  if (holderType === 'P') {
-    return {
-      status: 'verified',
-      tag: 'VERIFIED INDIVIDUAL',
-      message: 'PAN belongs to an Individual.'
-    };
-  } else {
-    // Rest of all categories (C, H, F, T, etc.) are treated as invalid/non-individual
-    return {
-      status: 'invalid',
-      tag: 'INVALID',
-      message: `PAN holder type '${holderType}' is not an Individual.`
-    };
-  }
-}
-
-/**
- * Verifies a PAN card for an Individual using both:
- * 1. 4th Letter = 'P' (Individual status check)
- * 2. 5th Letter = First letter of the person's Surname / Last Name
- *
- * @param {string} pan - The PAN number (e.g., "ABCDE1234F")
- * @param {string} surname - The user's Last Name / Surname (e.g., "Sharma")
- * @returns {object} - Verification result with status, tag, and message
- */
-function verifyPanAndSurname(pan, surname) {
-  // 1. Standard PAN format regex (5 letters, 4 numbers, 1 letter)
-  const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
-
-  if (!pan || !surname || typeof pan !== 'string' || typeof surname !== 'string') {
-    return { status: 'invalid', tag: 'INVALID', message: 'Both PAN and Surname are required.' };
-  }
-
-  const cleanPan = pan.trim().toUpperCase();
-  const cleanSurname = surname.trim().toUpperCase();
-
-  // 2. Format validation check
-  if (!panRegex.test(cleanPan)) {
-    return { status: 'invalid', tag: 'INVALID', message: 'Invalid PAN format.' };
-  }
-
-  // 3. Extract 4th and 5th letters
-  const holderType = cleanPan.charAt(3);    // 4th letter -> Should be 'P'
-  const panSurnameInitial = cleanPan.charAt(4); // 5th letter -> First letter of surname
-  const expectedInitial = cleanSurname.charAt(0); // User ke surname ka pehla letter
-
-  // 4. Condition A: Check if 4th letter is 'P' (Individual)
-  if (holderType !== 'P') {
-    return {
-      status: 'invalid',
-      tag: 'INVALID',
-      message: `PAN holder type is '${holderType}', which is not an Individual ('P').`
-    };
-  }
-
-  // 5. Condition B: Check if 5th letter matches the Surname's first letter
-  if (panSurnameInitial !== expectedInitial) {
-    return {
-      status: 'invalid',
-      tag: 'INVALID',
-      message: `Mismatch: 5th letter of PAN is '${panSurnameInitial}', but surname '${surname}' starts with '${expectedInitial}'.`
-    };
-  }
-
-  // 6. Success: Both conditions met!
-  return {
-    status: 'verified',
-    tag: 'VERIFIED',
-    message: 'PAN and Surname initial successfully matched for Individual.'
-  };
-}
-
-// Live PAN verification shown right after OCR fills the box (or on typing).
-let panVerified = false;
-function verifyPanLive() {
-  const raw = $('panNo').value.trim().toUpperCase();
-  const err = $('panFields').querySelector('.err');
-  const badge = $('panBadge');
-  const more = $('panMore');
-  if (!raw) {
-    err.textContent = '';
-    badge.className = 'pan-badge';
-    more.style.display = 'none';
-    panVerified = false;
-    return false;
-  }
-  const fullName = ($('panName').value || '').trim();
-  // Surname = last word of the full name (e.g. "RAHUL SHARMA" -> "SHARMA").
-  const surname = fullName.split(/\s+/).filter(Boolean).pop() || '';
-  const result = fullName && surname ? verifyPanAndSurname(raw, surname) : verifyIndividualPan(raw);
-  if (result.status === 'verified') {
-    err.textContent = result.message;
-    err.style.color = '#16a34a';
-    badge.className = 'pan-badge ok';
-    badge.textContent = '✓ Verified';
-    more.style.display = 'block';   // unlock the remaining PAN details
-    panVerified = true;
-    return true;
-  } else {
-    err.textContent = result.message;
-    err.style.color = '#dc2626';
-    badge.className = 'pan-badge bad';
-    badge.textContent = '✕ Invalid';
-    more.style.display = 'none';
-    panVerified = false;
-    return false;
-  }
-}
-$('panNo').addEventListener('input', verifyPanLive);
-$('panName').addEventListener('input', verifyPanLive);
-$('panVerifyBtn').addEventListener('click', verifyPanLive);  // explicit "Verify PAN" gate
-
-function fillOcr(kind, p){
-  if (kind === 'pan') {
-    $('panName').value = p.name;
-    $('panNo').value = p.pan;
-    if (p.dob) { const d = new Date(p.dob); if (!isNaN(d)) $('panDob').value = d.toISOString().slice(0,10); }
-    verifyPanLive();   // verify the PAN as soon as OCR fills it in
-  } else {
-    $('aadName').value = p.name;
-    $('aadNo').value = p.aadhaarMask;
-    if (p.dob) { const d = new Date(p.dob); if (!isNaN(d)) $('aadDob').value = d.toISOString().slice(0,10); }
-    $('aadPin').value = p.pincode;
-  }
-}
-
-// ---------- Demo sample (fallback) ----------
-$('panSample').addEventListener('click', () => {
-  $('panName').value = 'Rahul Sharma';
-  $('panNo').value = 'ABCDE1234F';
-  const d = new Date(); d.setFullYear(1994); d.setMonth(2); d.setDate(12);
-  $('panDob').value = d.toISOString().slice(0,10);
-  verifyPanLive();   // verify the sample PAN so the details unlock
-});
-$('aadSample').addEventListener('click', () => {
-  $('aadName').value = 'Rahul Sharma';
-  $('aadNo').value = '100264241125';
-  const d = new Date(); d.setFullYear(1994); d.setMonth(2); d.setDate(12);
-  $('aadDob').value = d.toISOString().slice(0,10);
-  $('aadPin').value = '400001';
+  } finally { btn.disabled = false; }
+  if (!ok) { toast('That code did not match. Please try again.'); return; }
+  verified = true;
+  toast('🎉 ' + rnd(good.otp));
+  setTimeout(() => go(2), 600);
 });
 
-// Verhoeff checksum (Aadhaar)
-const V_D=[
-[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
-const V_P=[
-[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
-function verhoeff(num){
-  let c = 0;
-  const a = num.split('').map(Number).reverse();
-  for (let i = 0; i < a.length; i++){ c = V_D[c][V_P[i % 8][a[i]]]; }
-  return c === 0;
+// ---------- step 3: amount + EMI ----------
+let shown = 0;
+function emi() {
+  const P = +$('amount').value, n = +$('tenure').value, r = 0.16 / 12;
+  const e = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  $('amtOut').textContent = money(P);
+  const from = shown, t0 = performance.now();
+  (function f(t) {
+    const k = Math.min(1, (t - t0) / 450);
+    shown = from + (e - from) * k;
+    $('emiOut').textContent = money(shown);
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
 }
+$('amount').addEventListener('input', emi);
+$('tenure').addEventListener('change', emi);
+$('amount').addEventListener('change', () => toast(+$('amount').value >= 200000 ? 'Big plans! Let’s make them real.' : 'Smart amount. Borrow what you need.'));
+emi();
 
-// ---------- Nav wiring ----------
-$('panNext').addEventListener('click', () => {
-  if (!panVerified) {
-    errEl($('panFields')).textContent = 'Please verify your PAN first.';
-    return;
-  }
-  if (!$('panName').value.trim()) {
-    errEl($('panFields')).textContent = 'Please add your full name (from PAN).';
-    return;
-  }
-  errEl($('panFields')).textContent = '';
-  goTo(1);
-});
-$('aadBack').addEventListener('click', () => goTo(0));
-$('aadNext').addEventListener('click', () => {
-  const clean = $('aadNo').value.replace(/\D/g,'');
-  const validAad = clean.length === 12 && verhoeff(clean);
-  if (!$('aadName').value.trim() || !validAad) {
-    errEl($('aadFields')).textContent = 'Enter the full 12-digit Aadhaar (or re-capture your card).';
-    return;
-  }
-  errEl($('aadFields')).textContent = '';
-  goTo(2);
-});
-$('incBack').addEventListener('click', () => goTo(1));
-$('incNext').addEventListener('click', () => {
-  // Mobile number (also prefill from login if the user hasn't typed one).
-  const mobile = ($('eMobile').value || localStorage.getItem('financily-phone') || '').replace(/\D/g,'').slice(-10);
-  $('eMobile').value = mobile;
-  if (!/^[6-9]\d{9}$/.test(mobile)) {
-    $('eMobile').parentElement.querySelector('.err').textContent = 'Enter a valid 10-digit mobile number.';
-    $('eMobile').focus();
-    return;
-  }
-  $('eMobile').parentElement.querySelector('.err').textContent = '';
-  if (!$('eType').value || +($('eIncome').value||0) < 10000) {
-    $('eIncome').parentElement.querySelector('.err').textContent = 'Select employment type and income ≥ ₹10,000';
-    return;
-  }
-  $('eIncome').parentElement.querySelector('.err').textContent = '';
-  if (!$('cibilRange').value) {
-    $('cibilRange').parentElement.querySelector('.err').textContent = 'Select your CIBIL score range.';
-    return;
-  }
-  $('cibilRange').parentElement.querySelector('.err').textContent = '';
-  goTo(3);
-});
-$('loanBack').addEventListener('click', () => goTo(2));
-$('loanNext').addEventListener('click', () => {
-  if (!$('lPurpose').value) { $('lPurpose').parentElement.querySelector('.err').textContent = 'Select purpose'; return; }
-  $('lPurpose').parentElement.querySelector('.err').textContent = '';
-  // Prefill mobile from login (if not already entered on the income step).
-  if (!$('reviewMobile').value) {
-    $('reviewMobile').value = ($('eMobile').value || localStorage.getItem('financily-phone') || '').replace(/\D/g,'').slice(-10);
-  }
-  buildSummary();
-  goTo(4);
-});
-$('subBack').addEventListener('click', () => goTo(3));
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+  if (!validate(step)) return;
+  toast('Section done. Keep going!');
+  go(step + 1);
+  if (step === 4) summary();
+}));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(step - 1)));
 
-// ---------- Sliders ----------
-function fmtIN(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
-$('lAmt').addEventListener('input', () => $('lAmtVal').textContent = fmtIN($('lAmt').value));
-$('lTen').addEventListener('input', () => $('lTenVal').textContent = $('lTen').value + ' months');
-$('lAmtVal').textContent = fmtIN($('lAmt').value);
-$('lTenVal').textContent = $('lTen').value + ' months';
-
-// ---------- Summary ----------
-function buildSummary(){
+// ---------- summary ----------
+function summary() {
+  const emp = document.querySelector('[name=emp]:checked').value;
   const rows = [
-    ['Name', $('panName').value.trim()],
-    ['PAN', $('panNo').value.trim()],
-    ['Aadhaar', $('aadNo').value.trim()],
-    ['Mobile', $('eMobile').value.trim()],
-    ['Employment', $('eType').value],
-    ['Monthly income', fmtIN($('eIncome').value)],
-    ['CIBIL', $('cibilRange').value],
-    ['Loan amount', $('lAmtVal').textContent],
-    ['Tenure', $('lTenVal').textContent],
-    ['Purpose', $('lPurpose').value]
+    ['Name', $('name').value],
+    ['PAN', $('pan').value],
+    ['Date of birth', fmtDob($('dob').value)],
+    ['Mobile', '+91 ' + $('mobile').value],
+    ['Employment', emp + ', ' + $('company').value],
+    ['Monthly income', money($('income').value)],
+    ['Loan amount', money($('amount').value) + ' for ' + $('tenure').value + ' months'],
+    ['Estimated EMI', $('emiOut').textContent],
+    ['Bank', $('bank').value],
+    ['Account', 'XXXXXX' + $('acc').value.slice(-4) + ' (' + $('ifsc').value + ')']
   ];
-  const holder = $('summary');
-  holder.textContent = '';
-  rows.forEach(([k, v]) => {
-    const div = document.createElement('div'); div.className = 'field';
-    const lb = document.createElement('label'); lb.textContent = k;
-    const inp = document.createElement('input'); inp.readOnly = true; inp.value = v == null ? '' : String(v);
-    div.appendChild(lb); div.appendChild(inp); holder.appendChild(div);
-  });
+  $('sum').innerHTML = rows.map(r => '<div><span></span><b></b></div>').join('');
+  const spans = $('sum').querySelectorAll('span'), bs = $('sum').querySelectorAll('b');
+  rows.forEach((r, i) => { spans[i].textContent = r[0]; bs[i].textContent = r[1]; });
 }
 
-// ---------- Submit ----------
-$('submitBtn').addEventListener('click', async () => {
-  const errEl = $('submitErr');
-  if (!$('consent').checked) { errEl.textContent = 'Please accept the consent to submit.'; return; }
-  errEl.textContent = '';
-  const btn = $('submitBtn');
+// ---------- submit ----------
+const SQ = ["Securing your details…", "Good things come to those who apply.", "Checking your profile…", "Your future self will thank you."];
+$('submit').addEventListener('click', async () => {
+  if (!$('consent').checked) { toast('Please tick the confirmation to continue.'); return; }
 
-  const mobile = ($('reviewMobile').value || $('eMobile').value || localStorage.getItem('financily-phone') || '').replace(/\D/g,'').slice(-10);
-  if (!/^[6-9]\d{9}$/.test(mobile)) {
-    errEl.textContent = 'Enter a valid 10-digit mobile number to receive updates.';
-    $('reviewMobile').focus();
-    return;
-  }
-
-  const rec = {
-    Name: $('panName').value.trim(),
-    Mobile: mobile,
-    PAN: $('panNo').value.trim().toUpperCase(),
+  const emp = document.querySelector('[name=emp]:checked').value;
+  const payload = {
+    Name: $('name').value.trim(),
+    Mobile: $('mobile').value,
+    PAN: $('pan').value.toUpperCase(),
     Email: '',
     City: '',
-    loanType: $('lPurpose').value,
-    LoanType: $('lPurpose').value,
-    Amount: +$('lAmt').value,
-    Tenure: +$('lTen').value,
-    Income: +($('eIncome').value||0),
-    employer: $('eOrg').value.trim(),
-    employmentType: $('eType').value,
-    cibil: $('cibilRange').value,
-    CIBIL: $('cibilRange').value,
+    LoanType: 'Personal Loan',
+    Amount: +$('amount').value,
+    Tenure: +$('tenure').value,
+    Income: +($('income').value || 0),
+    employmentType: emp,
+    employer: $('company').value.trim(),
+    experience: $('exp').value,
+    bankName: $('bank').value.trim(),
+    accountHolder: $('holder').value.trim(),
+    accountNumber: $('acc').value,
+    ifsc: $('ifsc').value.toUpperCase(),
     source: 'full',
     consent: true
   };
-  const loanNo = 'LN-' + Date.now().toString(36).toUpperCase();
 
-  btn.disabled = true; btn.textContent = 'Submitting…';
-  const apiBase = window.FIN_API_URL || '';
-  let saveOk = false;
+  $('submit').disabled = true;
+  go(5);
+  $('bar').style.width = '100%';
+  let i = 0;
+  $('subQ').textContent = '“' + SQ[0] + '”';
+  const iv = setInterval(() => { i = (i + 1) % SQ.length; $('subQ').textContent = '“' + SQ[i] + '”'; }, 900);
+
+  const apiBase = (typeof window.FIN_API_URL === 'string' && window.FIN_API_URL) || '';
+  let ref = '', errMsg = '';
   try {
-    const r = await fetch(apiBase + '/api/applications', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(rec) });
+    const r = await fetch(apiBase + '/api/applications', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.ok) { saveOk = true; }
-    else { errEl.textContent = (j && j.error) || 'Server could not save your application. Please try again.'; }
-  } catch(e) {
-    errEl.textContent = 'Network error — could not reach the server. Please check your internet and try again.';
+    if (r.ok && j.ok && j.ref) ref = j.ref;
+    else errMsg = (j && j.error) || 'Server could not save your application. Please try again.';
+  } catch (e) {
+    errMsg = 'Network error — could not reach the server. Please check your internet and try again.';
   }
 
-  localStorage.setItem('financily-application', JSON.stringify(Object.assign({}, rec, { loanNo, savedAt: new Date().toISOString(), savedToServer: saveOk })));
-  btn.disabled = false; btn.textContent = 'Submit application';
+  clearInterval(iv);
+  $('submit').disabled = false;
+  if (!ref) {
+    go(4);
+    toast(errMsg);
+    return;
+  }
 
-  if (!saveOk) { errEl.style.color = '#dc2626'; return; }   // stay on review, show error
-
-  $('loanNo').textContent = loanNo;
-  goTo(5);
-  gsap.from('.done-card .ring', { scale:0, rotation:180, duration:.8, ease:'back.out(1.7)' });
-  gsap.from('.done-card h2', { y:20, autoAlpha:0, duration:.6, delay:.2 });
-  gsap.from('.loanno', { y:14, autoAlpha:0, duration:.6, delay:.4 });
+  $('refNo').textContent = ref;
+  $('finalQ').textContent = '“Great things take a moment. Your better tomorrow is being prepared.”';
+  document.querySelectorAll('#steps li').forEach(l => { l.classList.remove('on'); l.classList.add('done'); });
+  go(6);
+  document.querySelectorAll('#steps li').forEach(l => l.classList.add('done'));
+  $('quote').textContent = '“Thank you for trusting us. We’ll be in touch shortly.”';
+  if (window.gsap) {
+    gsap.from('.tick', { scale: 0, rotation: 180, duration: .8, ease: 'back.out(1.7)' });
+    gsap.from('.ref', { y: 14, autoAlpha: 0, duration: .6, delay: .25 });
+  }
+});
+$('copy').addEventListener('click', () => {
+  try { navigator.clipboard.writeText($('refNo').textContent); } catch (e) {}
+  toast('Reference number copied');
 });
 $('doneHome').addEventListener('click', () => window.location.replace('index.html'));
+
+// ---------- boot ----------
+const savedPhone = localStorage.getItem('financily-phone');
+if (savedPhone) $('mobile').value = savedPhone.replace(/\D/g, '').slice(-10);
+go(0);
 </script>
 </body>
 </html>
