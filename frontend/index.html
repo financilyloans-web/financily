@@ -338,6 +338,7 @@ footer a:hover{color:var(--accent-400)}
       <img class="brand-img" src="assets/financily-logo.png" alt="Financily — Your Financial Growth Partner">
     </a>
     <div class="nav-actions">
+      <a class="btn btn-ghost" id="navSignIn" href="login.html">Sign in</a>
       <button class="btn btn-ghost" id="navSignOut" style="display:none">Sign out</button>
     </div>
   </div>
@@ -1427,12 +1428,12 @@ $('#googleBtn').addEventListener('click', () => {
 });
 
 onAuthStateChanged(auth, user => {
-  const navEl = document.getElementById('navSignOut');
-  if (navEl) navEl.style.display = user ? 'inline-flex' : 'none';
-  // Gate: the home page requires a signed-in user. Redirect to the animated
-  // login page if not authenticated. (login.html does the reverse: it sends a
-  // signed-in user back here, so there is no redirect loop.)
-  if (!user) window.location.replace('login.html');
+  // The home page is public: no redirect for signed-out visitors. Only the
+  // nav buttons change — "Sign in" when signed out, "Sign out" when signed in.
+  const outEl = document.getElementById('navSignOut');
+  const inEl = document.getElementById('navSignIn');
+  if (outEl) outEl.style.display = user ? 'inline-flex' : 'none';
+  if (inEl) inEl.style.display = user ? 'none' : 'inline-flex';
 });
 const navSignOutEl = document.getElementById('navSignOut');
 if (navSignOutEl) navSignOutEl.addEventListener('click', () => {

@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><circle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%230e2a63%22/><text x=%2224%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2219%22 font-weight=%22800%22 fill=%22%23f5821f%22>₹</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --primary:#0e2a63; --primary-600:#0a1f4d; --p-100:#e7ecf7;
@@ -31,29 +31,24 @@ button{font-family:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
 /* ===== shell ===== */
-.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:20px;display:grid;grid-template-columns:320px 1fr;gap:20px;min-height:100vh;align-items:start}
-aside{
-  background:var(--surface);
-  color:var(--text);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;
-  display:flex;flex-direction:column;gap:22px;position:sticky;top:20px;align-self:start;
-  box-shadow:0 18px 44px -30px rgba(14,42,99,.45);
-}
-.brand{display:block;margin:-2px 0 2px}
-.brand img{display:block;width:100%;max-width:250px;height:auto}
-@media(max-width:860px){.brand img{max-width:210px}}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:13px;position:relative;z-index:1}
-.steps li{display:flex;align-items:center;gap:11px;opacity:.6;transition:opacity .35s;font-weight:500;font-size:.94rem}
-.steps li b{width:27px;height:27px;flex:none;border-radius:50%;border:2px solid rgba(14,42,99,.25);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--primary);transition:all .35s}
-.steps li.on{opacity:1;font-weight:700;color:var(--primary)}
-.steps li.on b{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.1)}
-.steps li.done{opacity:.92}
+.wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:18px 20px 44px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:block;flex:none;margin:0}
+.brand img{display:block;width:158px;max-width:100%;height:auto}
+.signout{background:transparent;border:1.5px solid var(--border);color:var(--primary);font-weight:700;font-size:.78rem;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .25s,color .25s}
+.signout:hover{border-color:var(--accent);color:var(--accent)}
+.stagebar{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 8px;box-shadow:0 10px 26px -24px rgba(14,42,99,.6)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--muted);text-align:center;transition:color .3s}
+.steps li b{position:relative;z-index:1;width:32px;height:32px;flex:none;border-radius:50%;border:2px solid var(--border);background:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;color:var(--muted);transition:all .3s}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:16px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--border);transition:background .3s}
+.steps li.on{color:var(--primary);font-weight:800}
+.steps li.on b{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(245,130,31,.85)}
 .steps li.done b{background:var(--primary);border-color:var(--primary);color:#fff}
-.quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-weight:600;font-size:.95rem;line-height:1.45;min-height:88px;color:var(--primary);transition:opacity .35s,transform .35s;position:relative;z-index:1}
-.quote.out{opacity:0;transform:translateY(8px)}
+.steps li.done:not(:last-child)::after{background:var(--primary)}
+.quote{margin:0;font-size:.86rem;font-style:italic;font-weight:500;line-height:1.4;color:var(--muted);min-height:20px;transition:opacity .35s,transform .35s}
+.quote.out{opacity:0;transform:translateY(6px)}
 .quote:empty{display:none}
-.side-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);position:relative;z-index:1}
-.side-foot button{background:transparent;border:1.5px solid var(--border);color:var(--primary);font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer;transition:border-color .25s,color .25s}
-.side-foot button:hover{border-color:var(--accent);color:var(--accent)}
 
 main{background:var(--surface);border-radius:var(--radius-lg);padding:30px;border:1px solid var(--border);box-shadow:0 8px 30px -18px rgba(20,20,26,.18);position:relative;overflow:hidden;min-height:520px}
 .sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
@@ -102,16 +97,30 @@ input[type=range]{padding:0;accent-color:var(--primary);height:26px;border:0;bac
 .hint{font-size:.79rem;color:var(--muted);margin-top:6px}
 
 /* PAN card visual */
-.pan{position:relative;width:100%;max-width:420px;aspect-ratio:1.586;margin:0 auto 22px;border-radius:16px;padding:14px 16px;color:#16264d;background:linear-gradient(135deg,#dff0fb 0%,#f7f3d9 55%,#d5ecf7 100%);box-shadow:0 18px 40px rgba(20,30,90,.22);overflow:hidden;transition:transform .6s}
-.pan .top{display:flex;justify-content:space-between;font-weight:700;font-size:10px;line-height:1.2;letter-spacing:.04em;border-bottom:1.5px solid #3b5a9a;padding-bottom:6px}
-.pan .top span:last-child{text-align:right}
-.pan .t2{font-weight:600;font-size:9px;margin:6px 0 4px;color:#3b4f85}
-.pan .body{display:grid;grid-template-columns:1fr 74px;gap:8px}
-.pan small{display:block;font-size:8px;color:#4c5f93;margin-top:5px}
-.pan .v{font-weight:700;font-size:12px;min-height:15px;letter-spacing:.03em;word-break:break-word}
-.pan .no{font-weight:800;font-size:19px;font-family:'Courier New',monospace;letter-spacing:.14em;margin:3px 0 0;min-height:24px}
-.pan .ph{background:#c8d6ee;border-radius:6px;height:88px;display:grid;place-items:center;font-size:28px;border:1px solid #8ea4cc}
-.pan .sig{position:absolute;bottom:10px;right:16px;font-style:italic;font-weight:600;font-size:14px;font-family:'Brush Script MT',cursive;color:#2c3e7a;border-top:1px solid #3b5a9a;padding-top:1px;min-width:100px;text-align:center;overflow:hidden;white-space:nowrap;max-width:50%}
+.pan{position:relative;display:flex;flex-direction:column;width:100%;max-width:430px;aspect-ratio:1.586;margin:0 auto 22px;border-radius:12px;padding:12px 14px;color:#12306e;overflow:hidden;transition:transform .6s;border:1px solid rgba(14,42,99,.2);box-shadow:0 18px 40px -20px rgba(14,42,99,.5);
+  background:radial-gradient(120% 90% at 82% 18%,#ffffff 0%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#e6f1fc 0%,#eef6fe 40%,#faf4dc 66%,#e9f2fc 100%)}
+.pan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(58deg,rgba(23,63,140,.055) 0 2px,transparent 2px 7px);pointer-events:none}
+.pan .phead{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:5px;border-bottom:1.5px solid rgba(23,63,140,.5)}
+.pan .phead>div{line-height:1.15}
+.pan .phead b{display:block;font-size:10px;font-weight:800;letter-spacing:.01em}
+.pan .phead span:not(.flag){display:block;font-size:8.5px;font-weight:600;letter-spacing:.05em;color:#3a5490}
+.pan .phead .r{text-align:right}
+.pan .flag{display:inline-flex;flex-direction:column;width:15px;height:10px;border-radius:2px;overflow:hidden;margin-bottom:3px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.pan .flag i{flex:1}
+.pan .flag i:nth-child(1){background:#ff9933}
+.pan .flag i:nth-child(2){background:#fbfbfb}
+.pan .flag i:nth-child(3){background:#138808}
+.pan .pbody{position:relative;flex:1;display:grid;align-items:center;grid-template-columns:62px 1fr;gap:10px;margin-top:9px}
+.pan .pphoto{display:flex;flex-direction:column;gap:3px}
+.pan .pface{height:60px;border-radius:4px;border:1px solid rgba(23,63,140,.45);background:linear-gradient(180deg,#dfe8f4,#c9d8ec);display:grid;place-items:center;font-size:29px;color:#8ea6c9}
+.pan .psig{min-height:19px;font-family:'Brush Script MT','Segoe Script',cursive;font-style:italic;font-size:13px;color:#12306e;border-bottom:1px solid rgba(23,63,140,.45);text-align:center;overflow:hidden;white-space:nowrap}
+.pan .pfields{display:grid;gap:4px;align-content:start}
+.pan .pf small{display:block;font-size:7.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5a70a6}
+.pan .pf .v{font-size:12.5px;font-weight:700;min-height:15px;line-height:1.25;letter-spacing:.02em;word-break:break-word}
+.pan .pnum{margin-bottom:3px}
+.pan .pnum .no{font-family:'Roboto Mono','Courier New',monospace;font-size:19px;font-weight:700;letter-spacing:.13em;line-height:1.2;min-height:21px;white-space:nowrap;color:#0f2b66}
+.pan .pfoot{position:relative;margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:8px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#41598f}
+.pan .holo{width:34px;height:19px;border-radius:4px;border:1px solid rgba(23,63,140,.35);opacity:.9;background:conic-gradient(#d8ecff,#ffe9c8,#d9f7e4,#e8e2ff,#d8ecff)}
 .pan::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%)}
 .pan.scan::after{animation:sweep 1.4s ease-in-out 1}
 @keyframes sweep{to{transform:translateX(120%)}}
@@ -153,44 +162,45 @@ input[type=range]{padding:0;accent-color:var(--primary);height:26px;border:0;bac
 
 /* responsive */
 @media (max-width:860px){
-  .wrap{grid-template-columns:1fr;padding:12px;gap:12px}
-  aside{position:static;padding:18px;gap:16px}
-  .steps{grid-template-columns:repeat(5,1fr);gap:4px}
-  .steps li{flex-direction:column;font-size:.66rem;text-align:center;gap:5px}
-  .steps li b{width:24px;height:24px;font-size:.72rem}
-  .quote{min-height:0;font-size:.9rem}
-  .side-foot{display:none}
+  .wrap{padding:12px 12px 32px;gap:12px}
+  .brand img{width:132px}
+  .stagebar{padding:10px 4px}
+  .steps li{font-size:.64rem;letter-spacing:.01em;gap:5px}
+  .steps li b{width:27px;height:27px;font-size:.74rem}
+  .steps li:not(:last-child)::after{top:13px;left:calc(50% + 17px);right:calc(-50% + 17px)}
   main{padding:22px 16px;min-height:0}
   .grid{grid-template-columns:1fr}
   h1{font-size:1.45rem}
-  .pan{aspect-ratio:auto;padding:12px 14px 44px}
-  .pan .no{font-size:16px}
-  .pan .ph{height:78px}
+  .pan{aspect-ratio:auto;padding:11px 12px 13px}
+  .pan .pbody{grid-template-columns:54px 1fr;gap:8px}
+  .pan .pface{height:52px;font-size:24px}
+  .pan .pnum .no{font-size:15px;letter-spacing:.1em}
+  .pan .pfoot{position:static;margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<aside>
+<header class="head">
   <a class="brand" href="index.html" aria-label="Financily — home">
     <img src="assets/financily-logo.png" alt="Financily — Your Financial Growth Partner">
   </a>
+  <button id="logoutLink" class="signout" type="button">Sign out</button>
+</header>
+
+<nav class="stagebar" aria-label="Application stages">
   <ol class="steps" id="steps">
-    <li><b>1</b>PAN</li>
-    <li><b>2</b>Mobile</li>
-    <li><b>3</b>Work</li>
-    <li><b>4</b>Bank</li>
-    <li><b>5</b>Review</li>
+    <li><b>1</b><span>PAN</span></li>
+    <li><b>2</b><span>Mobile</span></li>
+    <li><b>3</b><span>Work</span></li>
+    <li><b>4</b><span>Bank</span></li>
+    <li><b>5</b><span>Review</span></li>
   </ol>
-  <div class="quote" id="quote"></div>
-  <div class="side-foot">
-    <span>Money in minutes.</span>
-    <button id="logoutLink" type="button">Sign out</button>
-  </div>
-</aside>
+</nav>
 
 <main>
+  <p class="quote" id="quote"></p>
   <div class="bar"><div id="bar"></div></div>
 
   <!-- STEP 1: PAN -->
@@ -199,18 +209,30 @@ input[type=range]{padding:0;accent-color:var(--primary);height:26px;border:0;bac
       <h1>Let’s start with your PAN</h1>
       <p class="sub">Type your details and watch your PAN card build itself.</p>
       <div class="pan" id="card1">
-        <div class="top"><span>आयकर विभाग<br>INCOME TAX DEPARTMENT</span><span>भारत सरकार<br>GOVT. OF INDIA</span></div>
-        <div class="t2">Permanent Account Number Card</div>
-        <div class="body">
+        <div class="phead">
           <div>
-            <small>Permanent Account Number</small><div class="no" id="cNo">&nbsp;</div>
-            <small>Name</small><div class="v" id="cName"></div>
-            <small>Father’s Name</small><div class="v" id="cFat"></div>
-            <small>Date of birth</small><div class="v" id="cDob"></div>
+            <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>आयकर विभाग</b>
+            <span>INCOME TAX DEPARTMENT</span>
           </div>
-          <div class="ph">👤</div>
+          <div class="r">
+            <b>भारत सरकार</b>
+            <span>GOVT. OF INDIA</span>
+          </div>
         </div>
-        <div class="sig" id="cSig"></div>
+        <div class="pbody">
+          <div class="pphoto">
+            <div class="pface" aria-hidden="true">👤</div>
+            <div class="psig" id="cSig"></div>
+          </div>
+          <div class="pfields">
+            <div class="pf pnum"><small>Permanent Account Number</small><div class="no" id="cNo">&nbsp;</div></div>
+            <div class="pf"><small>Name</small><div class="v" id="cName"></div></div>
+            <div class="pf"><small>Father’s Name</small><div class="v" id="cFat"></div></div>
+            <div class="pf"><small>Date of Birth</small><div class="v" id="cDob"></div></div>
+          </div>
+        </div>
+        <div class="pfoot"><span>Permanent Account Number Card</span><span class="holo" aria-hidden="true"></span></div>
       </div>
       <div class="grid">
         <div class="f full"><label for="pan">PAN number</label><input id="pan" class="up" maxlength="10" placeholder="ABCPE1234F" autocomplete="off"><div class="msg">Enter a valid individual PAN: 5 letters, 4 digits, 1 letter (4th letter P).</div></div>
@@ -319,7 +341,12 @@ import { auth } from './src/firebase.js';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 
 // ---------- Auth guard + sign out ----------
-onAuthStateChanged(auth, user => { if (!user) window.location.replace('login.html'); });
+onAuthStateChanged(auth, user => {
+  // Only the form is gated: remember the intent so the email login returns here.
+  if (user) return;
+  try { sessionStorage.setItem('fin-pending-apply', '1'); } catch (e) {}
+  window.location.replace('login.html');
+});
 document.getElementById('logoutLink').addEventListener('click', () => {
   signOut(auth).catch(err => console.error('Sign out failed:', err));
 });
